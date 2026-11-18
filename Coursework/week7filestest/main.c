@@ -61,5 +61,7 @@ drawGrid(gridSize);
 float scaleFactor = getScaleFactor(gridSize);
 testShapeScaling(player1Shape, scaleFactor);
 testShapeScaling(player2Shape, scaleFactor);
+drawShape(player1Shape, scaleFactor, 15, -15);
+//drawShape(player2Shape, scaleFactor, 15, -15);
 return 0; 
 }

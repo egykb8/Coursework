@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "shapes.h"
+#include "serial.h"
 
 int selectShape(Shape *shapes, int numShapes)
 {
@@ -33,3 +34,43 @@ void testShapeScaling(Shape *shape, float scaleFactor)
                    scaledX, scaledY);
         }
     }
+void drawShape(Shape *shape,
+                       float scaleFactor,
+                       float offsetX,
+                       float offsetY)
+{
+    char buffer[100];
+    int currentPen = -1; // Initialize to an invalid pen state
+
+    for(int i = 0; i < shape->numPoints; i++)
+    {
+        float x =
+            offsetX +
+            shape->points[i].x * scaleFactor;
+
+        float y =
+            offsetY +
+            shape->points[i].y * scaleFactor;
+        if(shape->points[i].pen != currentPen)
+        {
+            currentPen = shape->points[i].pen;
+
+            if(currentPen == 0)
+                PrintBuffer("S0");
+            else
+                PrintBuffer("S1000");
+        }
+        if(shape->points[i].pen == 0)
+        {
+            sprintf(buffer, "G0 X%.2f Y%.2f", x, y);
+        }
+        else 
+        {
+            sprintf(buffer, "G1 X%.2f Y%.2f", x, y);
+        
+        }
+        printf("%s\n", buffer);
+        PrintBuffer(buffer);
+    
+    }
+}
