@@ -59,9 +59,64 @@ PrintBuffer(buffer);
 drawGrid(gridSize);
 
 float scaleFactor = getScaleFactor(gridSize);
-testShapeScaling(player1Shape, scaleFactor);
-testShapeScaling(player2Shape, scaleFactor);
-drawShape(player1Shape, scaleFactor, 15, -15);
+//testShapeScaling(player1Shape, scaleFactor);
+//testShapeScaling(player2Shape, scaleFactor);
+int board[3][3] =
+{
+    {EMPTY, EMPTY, EMPTY},
+    {EMPTY, EMPTY, EMPTY},
+    {EMPTY, EMPTY, EMPTY}
+};
+
+float offsetX;
+float offsetY;
+//printf("row=%f col=%f\n", row, col);
+//printf("offsetX=%f offsetY=%f\n", offsetX, offsetY);
+int row;
+int col; 
+int currentPlayer = PLAYER1; // Start with Player 1
+while (1)
+{
+    if (currentPlayer == PLAYER1)
+    {
+        printf("Player 1's turn (%s)\n", player1Shape->name);
+    }
+    else
+    {
+        printf("Player 2's turn (%s)\n", player2Shape->name);
+    }
+   selectCell(&row, &col);
+    if (!isValidMove(board, row, col))
+    {
+        continue; // Invalid selection, prompt again
+    }
+    board[row][col] = currentPlayer; // Mark the cell as occupied
+    getCellOffset(row, col,
+              gridSize,
+              scaleFactor,
+              &offsetX,
+              &offsetY);
+    if (currentPlayer == PLAYER1)
+        
+    {
+        drawShape(player1Shape,
+          scaleFactor,
+          offsetX,
+          offsetY); 
+        currentPlayer = PLAYER2; // Switch to Player 2
+    }
+    else
+    {
+        drawShape(player2Shape,
+          scaleFactor,
+          offsetX,
+          offsetY); 
+        currentPlayer = PLAYER1; // Switch back to Player 1
+    }
+}   
+
+
+//drawShape(player1Shape, scaleFactor, 15, -15);
 //drawShape(player2Shape, scaleFactor, 15, -15);
 return 0; 
 }

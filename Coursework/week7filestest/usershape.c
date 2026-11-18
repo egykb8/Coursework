@@ -40,8 +40,14 @@ void drawShape(Shape *shape,
                        float offsetY)
 {
     char buffer[100];
-    int currentPen = -1; // Initialize to an invalid pen state
 
+    printf("First point:\n");
+    printf("X=%d Y=%d Pen=%d\n",
+           shape->points[0].x,
+           shape->points[0].y,
+           shape->points[0].pen);
+
+        int currentPen = -1; // Initialize to an invalid pen value
     for(int i = 0; i < shape->numPoints; i++)
     {
         float x =
@@ -49,7 +55,7 @@ void drawShape(Shape *shape,
             shape->points[i].x * scaleFactor;
 
         float y =
-            offsetY +
+            offsetY -
             shape->points[i].y * scaleFactor;
         if(shape->points[i].pen != currentPen)
         {

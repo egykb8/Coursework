@@ -1,7 +1,9 @@
 #ifndef SHAPES_H
 #define SHAPES_H
 
-
+#define EMPTY 0
+#define PLAYER1 1
+#define PLAYER2 2
 
 typedef struct
 {
@@ -25,4 +27,12 @@ void drawShape(Shape *shape,
                float scaleFactor,
                float offsetX,
                float offsetY);
+void getCellOffset(int row,
+                   int col,
+                   int gridSize,
+                   float scaleFactor,
+                   float *offsetX,
+                   float *offsetY);
+void selectCell(int *row, int *col);
+int isValidMove(int board[3][3], int row, int col);
 #endif

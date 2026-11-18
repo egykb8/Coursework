@@ -83,3 +83,23 @@ int getGridSize(void)
 
         return scaleFactor;
     }
+    void getCellOffset(int row,
+                   int col,
+                   int gridSize,
+                   float scaleFactor,
+                   float *offsetX,
+                   float *offsetY)
+{
+    float cellSize = gridSize / 3.0f;
+
+    float scaledSize = 16.0f * scaleFactor;
+
+    float centreOffset =
+        (cellSize - scaledSize) / 2.0f;
+    // X increases to the right, Y increases downwards
+    *offsetX =
+        (col * cellSize) + centreOffset;
+
+    *offsetY =
+       - (row * cellSize) - centreOffset;
+}
