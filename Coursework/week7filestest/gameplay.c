@@ -3,9 +3,6 @@
 #include "serial.h"
 #include "shapes.h"
 
-#define EMPTY 0
-#define PLAYER1 1
-#define PLAYER2 2
 void selectCell(int *row, int *col)
 {
 
@@ -44,3 +41,53 @@ int isValidMove(int board[3][3],
 
     return 1;
 }
+int checkWinner(int board[3][3], int gridSize)
+{
+    // Check rows and columns
+    for (int i = 0; i < 3; i++)
+    {
+        if (board[i][0] != EMPTY &&
+            board[i][0] == board[i][1] &&
+            board[i][1] == board[i][2])
+        {
+            drawWinningLine(i, 0, i, 2, gridSize); // Draw horizontal winning line
+            return board[i][0]; // Return the winner (PLAYER1 or PLAYER2)
+        }
+
+        if (board[0][i] != EMPTY &&
+            board[0][i] == board[1][i] &&
+            board[1][i] == board[2][i])
+        {
+            drawWinningLine(0, i, 2, i, gridSize); // Draw vertical winning line
+            return board[0][i]; // Return the winner (PLAYER1 or PLAYER2)
+        }
+    }
+
+    // Check diagonals
+    if (board[0][0] != EMPTY &&
+        board[0][0] == board[1][1] &&
+        board[1][1] == board[2][2])
+    {
+        drawWinningLine(0, 0, 2, 2, gridSize); // Draw diagonal winning line
+        return board[0][0]; // Return the winner (PLAYER1 or PLAYER2)
+    }
+    
+    if (board[0][2] != EMPTY &&
+        board[0][2] == board[1][1] &&
+        board[1][1] == board[2][0])
+    {
+        drawWinningLine(0, 2, 2, 0, gridSize); // Draw anti-diagonal winning line
+        return board[0][2]; // Return the winner (PLAYER1 or PLAYER2)
+    }
+    return 0;
+    } // No winner yet
+    void drawWinningLine(int startRow, int startCol, int endRow, int endCol, int gridSize)
+    {
+        // Implementation for drawing the winning line
+        float cellSize = gridSize / 3.0f;
+        float x1 = (startCol * cellSize) + (cellSize / 2.0f);
+        float y1 = -(startRow * cellSize) - (cellSize / 2.0f);
+        float x2 = (endCol * cellSize) + (cellSize / 2.0f);
+        float y2 = -(endRow * cellSize) - (cellSize / 2.0f);
+        drawLine(x1, y1, x2, y2);
+    }

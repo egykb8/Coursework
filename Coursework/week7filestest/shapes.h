@@ -35,4 +35,6 @@ void getCellOffset(int row,
                    float *offsetY);
 void selectCell(int *row, int *col);
 int isValidMove(int board[3][3], int row, int col);
+int checkWinner(int board[3][3], int gridSize);
+void drawWinningLine(int startRow, int startCol, int endRow, int endCol, int gridSize);
 #endif

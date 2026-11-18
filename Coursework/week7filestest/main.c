@@ -75,6 +75,7 @@ float offsetY;
 int row;
 int col; 
 int currentPlayer = PLAYER1; // Start with Player 1
+int moveCount = 0; // To track the number of moves made 
 while (1)
 {
     if (currentPlayer == PLAYER1)
@@ -91,6 +92,7 @@ while (1)
         continue; // Invalid selection, prompt again
     }
     board[row][col] = currentPlayer; // Mark the cell as occupied
+    moveCount++; // Increment the move count
     getCellOffset(row, col,
               gridSize,
               scaleFactor,
@@ -112,6 +114,24 @@ while (1)
           offsetX,
           offsetY); 
         currentPlayer = PLAYER1; // Switch back to Player 1
+    }
+    int winner = checkWinner(board, gridSize);
+
+    if (winner == PLAYER1)
+    {
+        printf("\nPlayer 1 wins!\n");
+        break;
+    }
+
+    if (winner == PLAYER2)
+    {
+        printf("\nPlayer 2 wins!\n");
+        break;
+    }
+    if (moveCount == 9)
+    {
+    printf("\nGame drawn!\n");
+    break;
     }
 }   
 
