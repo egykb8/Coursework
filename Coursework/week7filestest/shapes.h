@@ -21,4 +21,4 @@ Shape* readShapesFile(char *filename, int *numShapes);
 int selectShape(Shape *shapes, int numShapes);
 int getGridSize(void);
 
-#endif*
+#endif

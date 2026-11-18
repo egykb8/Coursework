@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "shapes.h"
 #include "grid.h"
+#include "serial.h"
+#include "rs232.h"
 
 int main()
 {
@@ -44,7 +46,20 @@ printf("Player 2 selected: %s\n", player2Shape->name);
     
 //grid size 
 int gridSize = getGridSize();
+char buffer[100];
+
+sprintf(buffer, "F1000");
+PrintBuffer(buffer);
+
+sprintf(buffer, "M3");
+PrintBuffer(buffer);
+
+sprintf(buffer, "S0");
+PrintBuffer(buffer);
 drawGrid(gridSize);
+
 float scaleFactor = getScaleFactor(gridSize);
+testShapeScaling(player1Shape, scaleFactor);
+testShapeScaling(player2Shape, scaleFactor);
 return 0; 
 }

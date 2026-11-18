@@ -1,4 +1,31 @@
 #include <stdio.h>
+#include "grid.h"
+#include "serial.h"
+void sendGCode(char *command)
+{
+    PrintBuffer(command);
+}
+
+void drawLine(float x1, float y1,
+              float x2, float y2)
+{
+    char buffer[100];
+
+    sprintf(buffer, "S0");
+    sendGCode(buffer);
+
+    sprintf(buffer, "G0 X%.2f Y%.2f", x1, y1);
+    sendGCode(buffer);
+
+    sprintf(buffer, "S1000");
+    sendGCode(buffer);
+
+    sprintf(buffer, "G1 X%.2f Y%.2f", x2, y2);
+    sendGCode(buffer);
+
+    sprintf(buffer, "S0");
+    sendGCode(buffer);
+}
 int getGridSize(void)
 {
     int gridSize;
@@ -17,37 +44,27 @@ int getGridSize(void)
 
     return gridSize;
 }
-
     void drawGrid(int gridSize)
-    {
-    float cellSize = gridSize / 3.0;
+{
+    float cellSize = gridSize / 3.0f;
 
-    float verticalLine1 = cellSize;
-    float verticalLine2 = 2 * cellSize;
+    float v1 = cellSize;
+    float v2 = cellSize * 2;
 
-    float horiztonalLine1 = cellSize;
-    float horiztonalLine2 = 2 * cellSize;
+    float h1 = cellSize;
+    float h2 = cellSize * 2;
 
-    printf("\n===GRID INFORMATION ===\n");
-    printf("Grid size = %d x %d mm\n", gridSize, gridSize);
-    printf("Cell size = %.2f mm\n", cellSize);
+    drawLine(v1, 0, v1, -gridSize);
+    drawLine(v2, 0, v2, -gridSize);
 
-    printf("Vertical Line 1\n");
-    printf(" Start: (%.2f,0)\n", verticalLine1);
-    printf(" End: (%.2f, -%.2f)\n", verticalLine1, (float)gridSize);
+    drawLine(0, -h1, gridSize, -h1);
+    drawLine(0, -h2, gridSize, -h2);
 
-    printf("Vertical Line 2\n");
-    printf(" Start: (%.2f,0)\n", verticalLine2);
-    printf(" End: (%.2f, -%.2f)\n", verticalLine2, (float)gridSize);
-
-    printf("Horizontal Line 1\n");
-    printf(" Start: (0,-%.2f)\n", horiztonalLine1);
-    printf(" End: (%.2f, -%.2f)\n", (float)gridSize, horiztonalLine1);
-
-    printf("Horizontal Line 2\n");
-    printf(" Start: (0,-%.2f)\n", horiztonalLine2);
-    printf(" End: (%.2f, -%.2f)\n", (float)gridSize, horiztonalLine2);
-    }
+    char buffer[100];
+    sprintf(buffer, "G0 X0 Y0");
+    sendGCode(buffer);
+}
+    
     float getScaleFactor(int gridSize)
     {
         float cellSize;
