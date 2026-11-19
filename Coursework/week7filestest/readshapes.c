@@ -23,7 +23,7 @@ Shape* readShapesFile(char *filename, int *numShapes)
     }
 
     // Allocate memory for shape array
-    Shape *shapes = malloc((*numShapes) * sizeof(Shape));
+    Shape *shapes = malloc((size_t)*numShapes * sizeof(Shape));
 
     if (shapes == NULL)
     {
@@ -53,7 +53,7 @@ Shape* readShapesFile(char *filename, int *numShapes)
 
         // Allocate memory for points
         shapes[i].points =
-            malloc(shapes[i].numPoints * sizeof(Point));
+            malloc((size_t)shapes[i].numPoints * sizeof(Point));
 
         if (shapes[i].points == NULL)
         {

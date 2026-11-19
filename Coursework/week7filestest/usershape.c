@@ -27,8 +27,8 @@ void testShapeScaling(Shape *shape, float scaleFactor)
         printf("\nShape: %s\n", shape->name);
         for (int i = 0; i < shape->numPoints; i++)
         {
-            float scaledX = shape->points[i].x * scaleFactor;
-            float scaledY = shape->points[i].y * scaleFactor;
+            float scaledX = (float)shape->points[i].x * scaleFactor;
+            float scaledY = (float)shape->points[i].y * scaleFactor;
             printf("Original Point: (%d, %d), Scaled Point: (%.2f, %.2f)\n",
                    shape->points[i].x, shape->points[i].y,
                    scaledX, scaledY);
@@ -52,11 +52,11 @@ void drawShape(Shape *shape,
     {
         float x =
             offsetX +
-            shape->points[i].x * scaleFactor;
+            (float)shape->points[i].x * scaleFactor;
 
         float y =
             offsetY -
-            shape->points[i].y * scaleFactor;
+            (float)shape->points[i].y * scaleFactor;
         if(shape->points[i].pen != currentPen)
         {
             currentPen = shape->points[i].pen;

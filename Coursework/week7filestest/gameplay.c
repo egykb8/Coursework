@@ -84,10 +84,10 @@ int checkWinner(int board[3][3], int gridSize)
     void drawWinningLine(int startRow, int startCol, int endRow, int endCol, int gridSize)
     {
         // Implementation for drawing the winning line
-        float cellSize = gridSize / 3.0f;
-        float x1 = (startCol * cellSize) + (cellSize / 2.0f);
-        float y1 = -(startRow * cellSize) - (cellSize / 2.0f);
-        float x2 = (endCol * cellSize) + (cellSize / 2.0f);
-        float y2 = -(endRow * cellSize) - (cellSize / 2.0f);
+        float cellSize = (float)gridSize / 3.0f;
+        float x1 = ((float)startCol * cellSize) + (cellSize / 2.0f);
+        float y1 = -((float)startRow * cellSize) - (cellSize / 2.0f);
+        float x2 = ((float)endCol * cellSize) + (cellSize / 2.0f);
+        float y2 = -((float)endRow * cellSize) - (cellSize / 2.0f);
         drawLine(x1, y1, x2, y2);
     }

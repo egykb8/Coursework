@@ -46,7 +46,7 @@ int getGridSize(void)
 }
     void drawGrid(int gridSize)
 {
-    float cellSize = gridSize / 3.0f;
+    float cellSize = (float)gridSize / 3.0f;
 
     float v1 = cellSize;
     float v2 = cellSize * 2;
@@ -54,11 +54,11 @@ int getGridSize(void)
     float h1 = cellSize;
     float h2 = cellSize * 2;
 
-    drawLine(v1, 0, v1, -gridSize);
-    drawLine(v2, 0, v2, -gridSize);
+    drawLine(v1, 0, v1, -(float)gridSize);
+    drawLine(v2, 0, v2, -(float)gridSize);
 
-    drawLine(0, -h1, gridSize, -h1);
-    drawLine(0, -h2, gridSize, -h2);
+    drawLine(0, -(float)h1, (float)gridSize, -(float)h1);
+    drawLine(0, -(float)h2, (float)gridSize, -(float)h2);
 
     char buffer[100];
     sprintf(buffer, "G0 X0 Y0");
@@ -71,7 +71,7 @@ int getGridSize(void)
         float drawableSize;
         float scaleFactor;
 
-        cellSize = gridSize / 3.0;
+        cellSize = (float)gridSize / 3.0f;
         // 2mm border on each side, so drawable size is cellSize - 4
         drawableSize = cellSize - 4.0f;
         // 16mm is the size of the drawable area
@@ -90,16 +90,16 @@ int getGridSize(void)
                    float *offsetX,
                    float *offsetY)
 {
-    float cellSize = gridSize / 3.0f;
+    float cellSize = (float)gridSize / 3.0f;
 
-    float scaledSize = 16.0f * scaleFactor;
+    float scaledSize = 16.0f * (float)scaleFactor;
 
     float centreOffset =
         (cellSize - scaledSize) / 2.0f;
     // X increases to the right, Y increases downwards
     *offsetX =
-        (col * cellSize) + centreOffset;
+        ((float)col * cellSize) + centreOffset;
 
     *offsetY =
-       - (row * cellSize) - centreOffset;
+       - ((float)row * cellSize) - centreOffset;
 }
