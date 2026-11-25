@@ -86,8 +86,7 @@ int gridSize = getGridSize();
 drawGrid(gridSize);
 
 float scaleFactor = getScaleFactor(gridSize);
-//testShapeScaling(player1Shape, scaleFactor);
-//testShapeScaling(player2Shape, scaleFactor);
+
 int board[3][3] =
 {
     {EMPTY, EMPTY, EMPTY},
@@ -97,12 +96,11 @@ int board[3][3] =
 
 float offsetX;
 float offsetY;
-//printf("row=%f col=%f\n", row, col);
-//printf("offsetX=%f offsetY=%f\n", offsetX, offsetY);
+
 int row;
 int col; 
 int currentPlayer = PLAYER1; // Start with Player 1
-int moveCount = 0; // To track the number of moves made 
+int moveCount = 0; // To track the number of moves made and when reaches 9 check winner and if no winner then game drawn
 while (1)
 {
     if (currentPlayer == PLAYER1)

@@ -3,6 +3,7 @@
 #include "serial.h"
 #include "shapes.h"
 
+// Function to get the input of row and column from the user
 void selectCell(int *row, int *col)
 {
 
@@ -29,6 +30,7 @@ void selectCell(int *row, int *col)
 
     } while (*col < 0 || *col > 2);
 }
+// Function to check if a cell is already occupied
 int isValidMove(int board[3][3],
                 int row,
                 int col)
@@ -81,13 +83,53 @@ int checkWinner(int board[3][3], int gridSize)
     }
     return 0;
     } // No winner yet
-    void drawWinningLine(int startRow, int startCol, int endRow, int endCol, int gridSize)
+   void drawWinningLine(int startRow, int startCol,
+                     int endRow, int endCol,
+                     int gridSize)
+{
+    float cell = (float)gridSize / 3.0f;
+
+    float x1, y1, x2, y2;
+
+    // Horizontal wins
+    if ((float)startRow == (float)endRow)
     {
-        // Implementation for drawing the winning line
-        float cellSize = (float)gridSize / 3.0f;
-        float x1 = ((float)startCol * cellSize) + (cellSize/2.0f);
-        float y1 = -((float)startRow * cellSize) - (cellSize/2.0f);
-        float x2 = ((float)endCol * cellSize) + (cellSize/2.0f);
-        float y2 = -((float)endRow * cellSize) - (cellSize/2.0f);
-        drawLine(x1, y1, x2, y2);
+        x1 = 0;
+        x2 = (float)gridSize;
+
+        y1 = -((float)startRow * cell + cell / 2);
+        y2 = y1;
     }
+
+    // Vertical wins
+    else if ((float)startCol == (float)endCol)
+    {
+        x1 = (float)startCol * cell + cell / 2;
+        x2 = x1;
+
+        y1 = 0;
+        y2 = -(float)gridSize;
+    }
+
+    // Top-left -> bottom-right diagonal
+    else if ((float)startRow == (float)startCol)
+    {
+        x1 = 0;
+        y1 = 0;
+
+        x2 = (float)gridSize;
+        y2 = -(float)gridSize;
+    }
+
+    // Top-right -> bottom-left diagonal
+    else
+    {
+        x1 = (float)gridSize;
+        y1 = 0;
+
+        x2 = 0;
+        y2 = -(float)gridSize;
+    }
+
+    drawLine(x1, y1, x2, y2);
+}

@@ -26,6 +26,7 @@ void drawLine(float x1, float y1,
     sprintf(buffer, "S0");
     sendGCode(buffer);
 }
+// Function to get the grid size from the user
 int getGridSize(void)
 {
     int gridSize;
@@ -44,8 +45,10 @@ int getGridSize(void)
 
     return gridSize;
 }
+// Function to draw the grid based on the specified grid size
     void drawGrid(int gridSize)
 {
+    // Calculate the size of each cell in the grid
     float cellSize = (float)gridSize / 3.0f;
 
     float v1 = cellSize;

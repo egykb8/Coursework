@@ -23,17 +23,17 @@ int selectShape(Shape *shapes, int numShapes)
     return choice - 1;   // return array index
 }
 void testShapeScaling(Shape *shape, float scaleFactor)
-    {
-        printf("\nShape: %s\n", shape->name);
-        for (int i = 0; i < shape->numPoints; i++)
-        {
+{
+     printf("\nShape: %s\n", shape->name);
+     for (int i = 0; i < shape->numPoints; i++)
+     {
             float scaledX = (float)shape->points[i].x * scaleFactor;
             float scaledY = (float)shape->points[i].y * scaleFactor;
             printf("Original Point: (%d, %d), Scaled Point: (%.2f, %.2f)\n",
                    shape->points[i].x, shape->points[i].y,
                    scaledX, scaledY);
-        }
-    }
+      }
+}
 void drawShape(Shape *shape,
                        float scaleFactor,
                        float offsetX,
