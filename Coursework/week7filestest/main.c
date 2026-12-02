@@ -6,6 +6,7 @@
 #include "rs232.h"
 #include <conio.h>
 #include <windows.h>
+#define Serial_Mode
 
 #define bdrate 115200               /* 115200 baud */
 
@@ -34,13 +35,13 @@ int main()
     WaitForDollar();
 
     printf ("\nThe robot is now ready to draw\n");
-    sprintf(buffer, "F1000");
+    sprintf(buffer, "F1000\n");
     PrintBuffer(buffer);
 
-    sprintf(buffer, "M3");
+    sprintf(buffer, "M3\n");
     PrintBuffer(buffer);
 
-    sprintf(buffer, "S0");
+    sprintf(buffer, "S0\n");
     PrintBuffer(buffer);
 
     int numShapes;

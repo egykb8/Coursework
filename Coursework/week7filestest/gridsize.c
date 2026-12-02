@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include "grid.h"
 #include "serial.h"
+
 void sendGCode(char *command)
 {
     PrintBuffer(command);
+    WaitForReply();
 }
 
 void drawLine(float x1, float y1,
@@ -11,19 +13,19 @@ void drawLine(float x1, float y1,
 {
     char buffer[100];
 
-    sprintf(buffer, "S0");
+    sprintf(buffer, "S0\n");
     sendGCode(buffer);
 
-    sprintf(buffer, "G0 X%.2f Y%.2f", x1, y1);
+    sprintf(buffer, "G0 X%.2f Y%.2f\n", x1, y1);
     sendGCode(buffer);
 
-    sprintf(buffer, "S1000");
+    sprintf(buffer, "S1000\n");
     sendGCode(buffer);
 
-    sprintf(buffer, "G1 X%.2f Y%.2f", x2, y2);
+    sprintf(buffer, "G1 X%.2f Y%.2f\n", x2, y2);
     sendGCode(buffer);
 
-    sprintf(buffer, "S0");
+    sprintf(buffer, "S0\n");
     sendGCode(buffer);
 }
 // Function to get the grid size from the user
@@ -64,7 +66,7 @@ int getGridSize(void)
     drawLine(0, -(float)h2, (float)gridSize, -(float)h2);
 
     char buffer[100];
-    sprintf(buffer, "G0 X0 Y0");
+    sprintf(buffer, "G0 X0 Y0\n");
     sendGCode(buffer);
 }
     

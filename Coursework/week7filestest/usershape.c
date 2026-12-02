@@ -62,17 +62,17 @@ void drawShape(Shape *shape,
             currentPen = shape->points[i].pen;
 
             if(currentPen == 0)
-                PrintBuffer("S0");
+                PrintBuffer("S0\n");
             else
-                PrintBuffer("S1000");
+                PrintBuffer("S1000\n");
         }
         if(shape->points[i].pen == 0)
         {
-            sprintf(buffer, "G0 X%.2f Y%.2f", x, y);
+            sprintf(buffer, "G0 X%.2f Y%.2f\n", x, y);
         }
         else 
         {
-            sprintf(buffer, "G1 X%.2f Y%.2f", x, y);
+            sprintf(buffer, "G1 X%.2f Y%.2f\n", x, y);
         
         }
         printf("%s\n", buffer);
