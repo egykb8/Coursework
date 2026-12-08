@@ -1,30 +1,30 @@
 #include <stdio.h>
 #include "grid.h"
 #include "serial.h"
-
+// Function to send G-code commands to the robot
 void sendGCode(char *command)
 {
     PrintBuffer(command);
     WaitForReply();
 }
-
+// Function to draw a line on the grid based on the specified coordinates
 void drawLine(float x1, float y1,
               float x2, float y2)
 {
     char buffer[100];
-
+    // Move to the starting point with the pen up
     sprintf(buffer, "S0\n");
     sendGCode(buffer);
-
+    // Move to the starting point
     sprintf(buffer, "G0 X%.2f Y%.2f\n", x1, y1);
     sendGCode(buffer);
-
+    // Lower the pen to draw the line
     sprintf(buffer, "S1000\n");
     sendGCode(buffer);
-
+    // Draw the line to the ending point
     sprintf(buffer, "G1 X%.2f Y%.2f\n", x2, y2);
     sendGCode(buffer);
-
+    // Raise the pen after drawing the line
     sprintf(buffer, "S0\n");
     sendGCode(buffer);
 }
@@ -88,6 +88,7 @@ int getGridSize(void)
 
         return scaleFactor;
     }
+    // Function to calculate the offset for a specific cell in the grid
     void getCellOffset(int row,
                    int col,
                    int gridSize,

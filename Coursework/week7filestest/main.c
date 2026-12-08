@@ -43,7 +43,7 @@ int main()
 
     sprintf(buffer, "S0\n");
     PrintBuffer(buffer);
-
+    // Read shapes from the file
     int numShapes;
 
     Shape *shapes =
@@ -63,7 +63,7 @@ int main()
                shapes[i].numPoints);
     }
 
-
+    // Player 1 and Player 2 shape selection
     int player1choice;
     int player2choice;
     player1choice = selectShape(shapes, numShapes);
@@ -85,9 +85,9 @@ printf("Player 2 selected: %s\n", player2Shape->name);
 //grid size 
 int gridSize = getGridSize();
 drawGrid(gridSize);
-
+// Calculate the scale factor based on the grid size
 float scaleFactor = getScaleFactor(gridSize);
-
+// board for checking the winner
 int board[3][3] =
 {
     {EMPTY, EMPTY, EMPTY},

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "shapes.h"
 #include "serial.h"
-
+// Function to allow the user to select a shape from the available shapes
 int selectShape(Shape *shapes, int numShapes)
 {
     int choice;
@@ -17,16 +17,18 @@ int selectShape(Shape *shapes, int numShapes)
     {
         printf("Choose a shape (1-%d): ", numShapes);
         scanf("%d", &choice);
-
+        // Validate the choice
     } while(choice < 1 || choice > numShapes);
 
     return choice - 1;   // return array index
 }
+// Function to test the scaling of a shape's points based on the provided scale factor
 void testShapeScaling(Shape *shape, float scaleFactor)
 {
      printf("\nShape: %s\n", shape->name);
      for (int i = 0; i < shape->numPoints; i++)
      {
+        // Calculate the scaled coordinates
             float scaledX = (float)shape->points[i].x * scaleFactor;
             float scaledY = (float)shape->points[i].y * scaleFactor;
             printf("Original Point: (%d, %d), Scaled Point: (%.2f, %.2f)\n",
@@ -34,11 +36,13 @@ void testShapeScaling(Shape *shape, float scaleFactor)
                    scaledX, scaledY);
       }
 }
+// Function to draw a shape on the grid based on its points, scale factor, and offsets
 void drawShape(Shape *shape,
                        float scaleFactor,
                        float offsetX,
                        float offsetY)
 {
+    // Print the shape name and number of points
     char buffer[100];
 
     printf("First point:\n");
@@ -50,6 +54,7 @@ void drawShape(Shape *shape,
         int currentPen = -1; // Initialize to an invalid pen value
     for(int i = 0; i < shape->numPoints; i++)
     {
+        // Calculate the scaled and offset coordinates for each point
         float x =
             offsetX +
             (float)shape->points[i].x * scaleFactor;
@@ -66,6 +71,7 @@ void drawShape(Shape *shape,
             else
                 PrintBuffer("S1000\n");
         }
+        // Generate the appropriate G-code command based on the pen state
         if(shape->points[i].pen == 0)
         {
             sprintf(buffer, "G0 X%.2f Y%.2f\n", x, y);

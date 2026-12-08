@@ -3,10 +3,10 @@
 
 #ifndef SERIAL_H_INCLUDED
 #define SERIAL_H_INCLUDED
-
+// Serial port configuration
 #define cport_nr    4                /* COM number minus 1 */
 #define bdrate      115200              /* 115200  */
-
+// Function prototypes for serial communication
 int PrintBuffer (char *buffer);                 //JIB: Needed to match the function
 int WaitForReply (void);                        // Wait for OK function
 int WaitForDollar (void);                       // Wait for '$' function (for startup)
