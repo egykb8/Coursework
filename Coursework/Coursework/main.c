@@ -6,7 +6,7 @@
 #include "rs232.h"
 #include <conio.h>
 #include <windows.h>
-#define Serial_Mode
+//#define Serial_Mode
 
 #define bdrate 115200               /* 115200 baud */
 

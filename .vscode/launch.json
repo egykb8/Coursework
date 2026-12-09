@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/katie/OneDrive - The University of Nottingham/Final Year/Computer engineering and mechantronics/Coursework/Coursework/week7filestest",
-      "program": "c:/Users/katie/OneDrive - The University of Nottingham/Final Year/Computer engineering and mechantronics/Coursework/Coursework/week7filestest/build/Debug/outDebug",
+      "cwd": "c:/Users/katie/OneDrive - The University of Nottingham/Final Year/Computer engineering and mechantronics/Coursework/Coursework/Coursework",
+      "program": "c:/Users/katie/OneDrive - The University of Nottingham/Final Year/Computer engineering and mechantronics/Coursework/Coursework/Coursework/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
