@@ -1,0 +1,25 @@
+[33m7f1ec70[m[33m ([m[1;33mtag: [m[1;33musershape[m[33m, [m[1;33mtag: [m[1;33mscalefactor[m[33m, [m[1;33mtag: [m[1;33mmilestone2-scalefactor[m[33m, [m[1;33mtag: [m[1;33mmilestone2-gridsize[m[33m, [m[1;33mtag: [m[1;33mmilestone1-usershape[m[33m, [m[1;33mtag: [m[1;33mmilestone1-readshapesfile[m[33m, [m[1;33mtag: [m[1;33mgridsize[m[33m)[m commitefiles1
+[33me50e7ce[m 181126
+[33mdb08191[m drawshapetest
+[33m920f7fd[m gameplay
+[33m6e8bc58[m drawline
+[33md92cf65[m removewarnings
+[33mac6958f[m[33m ([m[1;33mtag: [m[1;33mmilestone1[m[33m)[m final game play
+[33m9955b88[m extended draw winning line
+[33m075fd77[m Added Milestone1.drawio
+[33m96e4bc4[m Added Milestone1.drawio.pdf
+[33m72a89dc[m[33m ([m[1;33mtag: [m[1;33mmileston2-gcodescalefactor[m[33m, [m[1;33mtag: [m[1;33mScalefactor-gCode[m[33m, [m[1;33mtag: [m[1;33mMilestone2[m[33m)[m added def.serial_mode to run with the robot, also used co pilot to help understand why the 4th line of the grid was not drawn. Added \n to print buffer of G Code so it would be sent to the robot instead of the terminal
+[33mdc56b7e[m Merge branch 'main' of https://github.com/egykb8/Coursework
+[33m74c1b87[m Added Milestone2.drawio.pdf
+[33m510019a[m Added Milestone3.drawio.pdf
+[33mbf0b6be[m added extra comments to the code to explain what each section does and what the functions are for.
+[33m1d6dbc1[m[33m ([m[1;33mtag: [m[1;33mselectcell[m[33m)[m Merge branch 'main' of https://github.com/egykb8/Coursework
+[33ma44353f[m Added finalflowcharts.drawio
+[33m50e0e89[m Added finalflowcharts.drawio.pdf
+[33m0db7ded[m finalcommit
+[33m9f836c7[m[33m ([m[1;33mtag: [m[1;33mmilestone3-serialsimulatormode[m[33m, [m[1;33mtag: [m[1;33mMilestone3[m[33m)[m commenting out #define Serial_Mode
+[33mb907b0d[m Added Milestone2.drawio
+[33mdd084e7[m Added Milestone3.drawio
+[33m58a8d45[m Merge branch 'main' of https://github.com/egykb8/Coursework
+[33mec8f2bf[m[33m ([m[1;33mtag: [m[1;33mmilestone1-shapesfile[m[33m)[m Change name format of flowcharts
+[33mbbca52b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m changed tag for milestone1-readshapesfile to 7f1ec70
